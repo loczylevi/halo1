@@ -1,5 +1,67 @@
 # halo1
+```bash
+enable                                      # Privileged EXEC módba lépés
+configure terminal                          # Globális konfigurációs módba lépés
 
+hostname SW1                                # Az eszköz nevének beállítása SW1-re
+enable password cisco                       # Enable jelszó beállítása (kevésbé biztonságos)
+enable secret ErősJelszó123                 # Titkosított enable jelszó beállítása
+
+line console 0                              # Konzolvonal konfigurációjának megnyitása
+password console123                         # Konzolos belépéshez szükséges jelszó beállítása
+login                                       # Jelszó bekérése konzolos belépéskor
+exit                                        # Kilépés a konzolvonal konfigurációjából
+
+banner motd #Illetéktelen hozzáférés tilos!# # Bejelentkezéskor megjelenő figyelmeztető üzenet
+service password-encryption                 # A sima jelszavak titkosítása a konfigurációban
+
+
+interface vlan 1                            # VLAN 1 virtuális interfészének kiválasztása
+ip address 192.168.1.2 255.255.255.0        # Switch felügyeleti IP-címének és maszkjának beállítása
+no shutdown                                 # Az interfész bekapcsolása
+exit                                        # Kilépés az interfész konfigurációjából
+
+ip default-gateway 192.168.1.1              # A switch alapértelmezett átjárójának beállítása
+
+
+ip domain-name than.local                   # Domain név beállítása az SSH-hoz
+username admin secret Jelszo123             # Helyi felhasználó és titkosított jelszó létrehozása
+crypto key generate rsa                     # RSA kulcs generálása az SSH titkosításhoz
+1024                                        # Az RSA kulcs méretének megadása, amikor a rendszer rákérdez
+ip ssh version 2                            # SSH 2-es verzió használatának beállítása
+
+line vty 0 4                                # Virtuális terminálvonalak konfigurációjának megnyitása
+login local                                 # Helyi felhasználónév és jelszó használata bejelentkezéshez
+transport input ssh                         # Csak SSH kapcsolatok engedélyezése
+end                                         # Kilépés közvetlenül Privileged EXEC módba
+
+
+show running-config                         # Az aktuálisan futó konfiguráció megtekintése
+copy running-config startup-config          # Az aktuális konfiguráció mentése indítási konfigurációként
+write                                       # Alternatív rövid parancs a konfiguráció mentésére
+
+
+configure terminal                          # Globális konfigurációs módba lépés
+
+interface gigabitEthernet 0/0               # A GigabitEthernet 0/0 router interfész kiválasztása
+ip address 192.168.1.1 255.255.255.0        # Az interfész IP-címének és alhálózati maszkjának beállítása
+no shutdown                                 # A router interfészének bekapcsolása
+exit                                        # Kilépés az interfész konfigurációjából
+
+end                                         # Kilépés Privileged EXEC módba
+
+
+show ip interface brief                     # Interfészek IP-címeinek és állapotának megtekintése
+show running-config                         # Az aktuális futó konfiguráció megtekintése
+show startup-config                         # A mentett indítási konfiguráció megtekintése
+show ip ssh                                 # Az SSH beállításainak és állapotának megtekintése
+show users                                  # Az aktív felhasználói kapcsolatok megtekintése
+
+
+ping 192.168.1.1                            # Kapcsolat tesztelése a routerrel
+ping 192.168.1.2                            # Kapcsolat tesztelése a switch-csel
+ping 192.168.1.10                           # Kapcsolat tesztelése a PC-vel
+```
 ```bash
 
 enable
